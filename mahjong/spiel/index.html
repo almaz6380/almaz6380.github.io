@@ -2,6 +2,18 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
+    <!-- Web-Fassung umgezogen: auf almaz6380.github.io zur WELLapps-Spielseite weiterleiten
+         (nur dort, nie in der nativen App). -->
+    <script>
+      (function () {
+        var c = window.Capacitor;
+        var nativ = !!(c && typeof c.isNativePlatform === 'function' && c.isNativePlatform());
+        if (!nativ && location.hostname === 'almaz6380.github.io') {
+          location.replace('https://wellapps.app/spiel/5');
+        }
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=https://wellapps.app/spiel/5" /></noscript>
     <meta name="google-adsense-account" content="ca-pub-8860791993288062">
     <meta
       name="viewport"
@@ -54,6 +66,9 @@
     <link rel="stylesheet" crossorigin href="./assets/index-9EmnT6f7.css">
   </head>
   <body>
+    <p style="position:fixed;left:0;right:0;bottom:0;z-index:10000;margin:0;padding:8px;text-align:center;font:14px sans-serif;background:#0c211b;color:#f4ecd8">
+      Mahjong Royale ist umgezogen: <a href="https://wellapps.app/spiel/5" style="color:#e6b74a">wellapps.app/spiel/5</a>
+    </p>
     <div id="splash">
       <div id="splash-title">MAHJONG ROYALE</div>
       <div id="splash-tag">Steinepracht im Nebel</div>
