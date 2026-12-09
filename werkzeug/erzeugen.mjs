@@ -30,9 +30,9 @@ const QUELLEN = path.resolve(process.env.QUELLEN ?? path.join(ROOT, '..'));
 const TMP = path.join(ROOT, 'werkzeug', '.tmp');
 
 // Stand der veröffentlichten Fassungen (Original + GitHub-Ergänzung).
-const STAND_DE = '4. Oktober 2026';
-const STAND_EN = '4 October 2026';
-const STAND_KURZ = '04.10.2026';
+const STAND_DE = '9. Dezember 2026';
+const STAND_EN = '9 December 2026';
+const STAND_KURZ = '09.12.2026';
 const APP_ADS = 'google.com, pub-8860791993288062, DIRECT, f08c47fec0942fa0\n';
 
 const GITHUB_DE =
@@ -200,7 +200,9 @@ function mahjong() {
   let p = lies(q('mahjong-app', 'public', 'privacy.html'));
   let i = lies(q('mahjong-app', 'public', 'impressum.html'));
   let t = lies(q('mahjong-app', 'public', 'terms.html'));
-  const ohneVercel = (x, wo) => ersetze(x, /\n[ \t]*<!-- Vercel Web Analytics[^\n]*-->\n[ \t]*<script defer src="\/_vercel\/insights\/script\.js"><\/script>/, '', wo);
+  // Seit Oktober 2026 misst Mahjong mit Cloudflare statt Vercel: der Block fehlt dann, das ist in Ordnung.
+  const VERCEL = /\n[ \t]*<!-- Vercel Web Analytics[^\n]*-->\n[ \t]*<script defer src="\/_vercel\/insights\/script\.js"><\/script>/;
+  const ohneVercel = (x, wo) => (VERCEL.test(x) ? ersetze(x, VERCEL, '', wo) : x);
   p = ohneVercel(p, 'mahjong privacy');
   i = ohneVercel(i, 'mahjong impressum');
   t = ohneVercel(t, 'mahjong terms');
@@ -212,10 +214,12 @@ function mahjong() {
   p = relativ(p);
   i = relativ(i);
   t = relativ(t);
-  p = ersetze(p, 'rufen unsere Webseite nicht auf.</p>', `rufen unsere Webseite nicht auf.</p>\n  <p>${esc(GITHUB_DE)}</p>`, 'mahjong de');
-  p = ersetze(p, 'do not call our website.</p>', `do not call our website.</p>\n  <p>${esc(GITHUB_EN)}</p>`, 'mahjong en');
-  p = ersetze(p, /Stand: \d+\. \w+ 2026/, `Stand: ${STAND_DE}`, 'mahjong de');
-  p = ersetze(p, /Last updated: \w+ \d+, 2026/, 'Last updated: October 4, 2026', 'mahjong en');
+  // Seit 09.12.2026 sieht das Original anders aus: GitHub-Absatz vor Abschnitt 6b,
+  // das Datum bleibt das des Originals (es ist neuer als STAND_DE).
+  if (!p.includes('GitHub, Inc.')) {
+    p = ersetze(p, /(\n[ \t]*<h2>6b\. Duell)/, `\n  <p>${esc(GITHUB_DE)}</p>$1`, 'mahjong de');
+    p = ersetze(p, /(\n[ \t]*<h2>6b\. Duel mode)/, `\n  <p>${esc(GITHUB_EN)}</p>$1`, 'mahjong en');
+  }
   schreib('mahjong/datenschutz.html', p);
   schreib('mahjong/impressum.html', i);
   schreib('mahjong/nutzungsbedingungen.html', t);
@@ -266,7 +270,9 @@ function watten() {
 // bleiben die bisher erzeugten Seiten stehen, statt gelöscht zu werden.
 const MIT_WELLBOOKED = existsSync(q('wellbooked', 'src', 'app', '(customer)'));
 if (!MIT_WELLBOOKED) console.warn('Hinweis: Quelle wellbooked fehlt – wellbooked/*.html bleiben unverändert.');
-for (const o of ['mahjong', 'swaply', 'fullrep', 'anigosha', 'fixthemix', ...(MIT_WELLBOOKED ? ['wellbooked'] : []), 'watten']) rmSync(path.join(ROOT, o), { recursive: true, force: true });
+// mahjong/spiel/ ist die Web-Kopie des Spiels (AdSense) und wird NICHT hier erzeugt: nur die drei Rechtsseiten ersetzen.
+for (const f of ['datenschutz', 'impressum', 'nutzungsbedingungen']) rmSync(path.join(ROOT, 'mahjong', `${f}.html`), { force: true });
+for (const o of ['swaply', 'fullrep', 'anigosha', 'fixthemix', ...(MIT_WELLBOOKED ? ['wellbooked'] : []), 'watten']) rmSync(path.join(ROOT, o), { recursive: true, force: true });
 
 mahjong();
 swaply();
@@ -376,7 +382,8 @@ if (readFileSync(path.join(ROOT, 'app-ads.txt'), 'utf8') !== APP_ADS) fehler.pus
 function htmlDateien(dir) {
   return readdirSync(dir).flatMap((n) => {
     const p = path.join(dir, n);
-    if (n === 'node_modules' || n.startsWith('.')) return [];
+    // mahjong/spiel/ ist ein Vite-Build mit eigenen Pfaden, keine erzeugte Rechtsseite.
+    if (n === 'node_modules' || n.startsWith('.') || p === path.join(ROOT, 'mahjong', 'spiel')) return [];
     return statSync(p).isDirectory() ? htmlDateien(p) : n.endsWith('.html') ? [p] : [];
   });
 }

@@ -47,15 +47,16 @@
 <body>
   <div class="wrap">
     <h1>Datenschutzerklärung</h1>
-    <div class="updated">Stand: 4. Oktober 2026</div>
+    <div class="updated">Stand: 9. Dezember 2026</div>
 
     <p class="hl">
       <strong>Kurzfassung:</strong> Die Swaply-App speichert alle deine Daten ausschließlich
       lokal auf deinem Gerät. Es gibt kein Konto und keine Übertragung deiner Gewohnheitsdaten
       an uns oder Dritte. Die App zeigt Werbung (Google AdMob) — dafür wird nur die
       Werbe-ID deines Geräts verwendet, <strong>nicht deine Gewohnheitsdaten</strong>; in der
-      EU fragen wir dich vorher um Einwilligung. Diese Website setzt keine Cookies und
-      verwendet keine Analyse-Tools.
+      EU fragen wir dich vorher um Einwilligung. Diese Website setzt keine Cookies; sie zählt
+      Besuche mit Cloudflare Web Analytics, cookielos und ohne Einzelprofile (Abschnitt 3).
+      Die App selbst misst nichts.
     </p>
 
     <h2>1. Verantwortlicher</h2>
@@ -104,8 +105,15 @@
       (gewählte Gewohnheiten, Auslöser, Ersatzroutinen, Protokolleinträge, Notizen) werden
       <strong>zu keinem Zeitpunkt an Google übermittelt</strong> und nicht für Werbezwecke
       genutzt. Innerhalb der EU holen wir vor der Auslieferung personalisierter Werbung deine
-      Einwilligung über das Einwilligungsformular von Google ein (Rechtsgrundlage: Art. 6 Abs. 1
-      lit. a DSGVO); ohne Einwilligung werden nur nicht personalisierte Anzeigen ausgeliefert.
+      Einwilligung über das Einwilligungsformular von Google ein; eine Anzeige fragt die App erst
+      an, wenn diese Abfrage abgeschlossen ist. Rechtsgrundlage für personalisierte Werbung und
+      den dafür nötigen Zugriff auf dein Gerät (Werbe-ID, Speicher) ist deine Einwilligung
+      (Art. 6 Abs. 1 lit. a DSGVO in Verbindung mit § 165 Abs. 3 TKG 2021). Ohne Einwilligung
+      werden nur nicht personalisierte Anzeigen ausgeliefert; dafür stützen wir uns auf unser
+      berechtigtes Interesse, die kostenlose App zu finanzieren (Art. 6 Abs. 1 lit. f DSGVO), und
+      Google greift nur so weit auf dein Gerät zu, wie es für die Auslieferung und gegen Betrug
+      unbedingt nötig ist. Wie lange Google diese Daten speichert, legt Google fest; Einzelheiten
+      stehen unter <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
       Du kannst deine Entscheidung jederzeit in der App unter „Mehr" → „Werbe-Einstellungen
       ändern" widerrufen oder anpassen. Auf iOS fragt zusätzlich das Betriebssystem über den
       Dialog „App-Tracking-Transparenz", ob wir die Werbe-ID verwenden dürfen. Eine Übermittlung
@@ -139,12 +147,12 @@
     <h2>3. Datenverarbeitung auf dieser Website</h2>
     <ul>
       <li>
-        <strong>Hosting (Vercel):</strong> Diese Website wird bei Vercel Inc. (USA) gehostet.
-        Beim Aufruf verarbeitet Vercel technisch notwendige Daten (IP-Adresse, Zeitpunkt,
-        aufgerufene Seite, User-Agent) in Server-Logs zur Bereitstellung und Sicherheit der
+        <strong>Hosting (Cloudflare):</strong> Diese Website wird bei Cloudflare, Inc. (USA)
+        gehostet. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten (IP-Adresse,
+        Zeitpunkt, aufgerufene Seite, User-Agent) zur Bereitstellung und Sicherheit der
         Website. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am
-        sicheren Betrieb). Mit Vercel besteht ein Auftragsverarbeitungsvertrag inkl.
-        EU-Standardvertragsklauseln.
+        sicheren Betrieb). Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy
+        Framework, unter dem Cloudflare zertifiziert ist, und auf EU-Standardvertragsklauseln.
       </li>
       <li>
         <strong>Hosting dieser Rechtstexte (GitHub):</strong> GitHub, Inc. (USA), ein
@@ -156,7 +164,17 @@
         EU-US Data Privacy Framework, unter dem GitHub zertifiziert ist. Wir selbst werten
         diese Protokolle nicht aus.
       </li>
-      <li><strong>Cookies / Tracking:</strong> Diese Website setzt keine Cookies und verwendet keine Analyse- oder Marketing-Tools.</li>
+      <li>
+        <strong>Reichweitenmessung (Cloudflare Web Analytics):</strong> Um zu sehen, wie oft
+        diese Website aufgerufen wird und woher Besucher kommen, nutzen wir Cloudflare Web
+        Analytics. Erfasst werden nur zusammengefasste Angaben: aufgerufene Seite, Zeitpunkt,
+        verweisende Seite, Land, Gerätetyp, Browser und Ladezeit. Es werden keine Cookies
+        gesetzt, nichts auf deinem Gerät gespeichert und keine Profile gebildet; die
+        IP-Adresse wird nicht gespeichert. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO
+        (berechtigtes Interesse an einer datensparsamen Reichweitenmessung). Die Swaply-App
+        selbst enthält diese Messung nicht.
+      </li>
+      <li><strong>Cookies / Marketing:</strong> Diese Website setzt keine Cookies und verwendet keine Marketing-Tools.</li>
       <li><strong>Schriftarten:</strong> Schriftarten werden lokal von dieser Website geladen; es findet keine Verbindung zu Google-Servern statt.</li>
       <li><strong>Kontakt per E-Mail:</strong> Wenn du uns schreibst, verarbeiten wir deine Angaben zur Beantwortung der Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO).</li>
     </ul>
@@ -178,5 +196,7 @@
     <hr />
     <p><a href="impressum.html">Impressum</a></p>
   </div>
+  <!-- Cloudflare Web Analytics: zählt Besuche dieser Seite ohne Cookies (Datenschutz Abschnitt 3). Token öffentlich, Seite swaply.almaz6380.workers.dev. -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "96a0b6ea059244739590c958b1c9065b"}'></script>
 </body>
 </html>
