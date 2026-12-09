@@ -57,6 +57,15 @@ function ersetze(text, muster, neu, wo) {
 }
 
 // Vergleicht zwei Daten im Format TT.MM.JJJJ und gibt das spätere zurück.
+// '9. Dezember 2026' / '9 December 2026' -> 20261209 (zum Vergleichen)
+const MONATE = ['januar','februar','märz','april','mai','juni','juli','august','september','oktober','november','dezember',
+  'january','february','march','april','may','june','july','august','september','october','november','december'];
+const datumWert = (t) => {
+  const m = /(\d{1,2})\.? ([A-Za-zäÄ]+) (\d{4})/.exec(t ?? '');
+  if (!m) return 0;
+  const i = MONATE.indexOf(m[2].toLowerCase());
+  return i < 0 ? 0 : Number(m[3]) * 10000 + ((i % 12) + 1) * 100 + Number(m[1]);
+};
 const spaeter = (a, b) => (a.split('.').reverse().join('') >= b.split('.').reverse().join('') ? a : b);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -281,7 +290,12 @@ await ausDaten({
     { key: 'health', datei: { de: 'gesundheit', en: 'health' } },
   ],
   anker: { de: 'Cloudflare, Inc.', en: 'Cloudflare, Inc.' },
-  stand: (doc, lang, neu) => (neu ? (lang === 'de' ? `Stand: ${STAND_DE}` : `Last updated: ${STAND_EN}`) : doc.updated),
+  // Das spätere Datum gewinnt: eine neuere Fassung im App-Repo darf nicht auf STAND_DE zurückfallen.
+  stand: (doc, lang, neu) => {
+    const eigen = lang === 'de' ? `Stand: ${STAND_DE}` : `Last updated: ${STAND_EN}`;
+    if (!neu) return doc.updated;
+    return datumWert(doc.updated) > datumWert(eigen) ? doc.updated : eigen;
+  },
 });
 
 // Anigosha schreibt TypeScript; esbuild entfernt die Typen.
