@@ -271,6 +271,8 @@ function watten() {
   schreib('watten/index.html', relativ(lies(q2('index.html'))));
   schreib('watten/impressum.html', relativ(lies(q2('impressum.html'))));
   schreib('watten/support.html', relativ(lies(q2('support.html'))));
+  // Teilen-Link der App (seit 1.4.0): leitet je nach Gerät in den passenden Store.
+  if (existsSync(q2('get.html'))) schreib('watten/get.html', lies(q2('get.html')));
 }
 
 // --- Lauf -------------------------------------------------------------------
